@@ -1,0 +1,209 @@
+Building configuration...
+
+Current configuration : 3792 bytes
+!
+version 12.2(37)SE1
+no service timestamps log datetime msec
+no service timestamps debug datetime msec
+service password-encryption
+!
+hostname K2-CORE
+!
+!
+no profinet
+enable secret 5 $1$mERr$Co47J4ZHeh7BSH3tJ2W061
+!
+!
+ip dhcp excluded-address 192.168.10.129 192.168.10.130
+ip dhcp excluded-address 192.168.10.65 192.168.10.66
+ip dhcp excluded-address 192.168.10.97 192.168.10.98
+ip dhcp excluded-address 192.168.10.1
+!
+ip dhcp pool ADMIN
+ network 192.168.10.128 255.255.255.240
+ default-router 192.168.10.129
+ dns-server 192.168.30.10
+ip dhcp pool RESCUE
+ network 192.168.10.64 255.255.255.224
+ default-router 192.168.10.65
+ dns-server 192.168.30.10
+ip dhcp pool MONITORING
+ network 192.168.10.96 255.255.255.224
+ default-router 192.168.10.97
+ dns-server 192.168.30.10
+ip dhcp pool GUEST
+ network 192.168.10.0 255.255.255.192
+ default-router 192.168.10.1
+ dns-server 192.168.30.10
+!
+!
+ip routing
+!
+!
+!
+!
+username admin secret 5 $1$mERr$Co47J4ZHeh7BSH3tJ2W061
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+ip ssh version 2
+ip domain-name k2basecamp.local
+!
+!
+spanning-tree mode pvst
+!
+!
+!
+!
+!
+!
+interface FastEthernet0/1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/2
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/3
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/4
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+!
+interface FastEthernet0/5
+!
+interface FastEthernet0/6
+!
+interface FastEthernet0/7
+!
+interface FastEthernet0/8
+!
+interface FastEthernet0/9
+!
+interface FastEthernet0/10
+!
+interface FastEthernet0/11
+!
+interface FastEthernet0/12
+!
+interface FastEthernet0/13
+!
+interface FastEthernet0/14
+!
+interface FastEthernet0/15
+!
+interface FastEthernet0/16
+!
+interface FastEthernet0/17
+!
+interface FastEthernet0/18
+!
+interface FastEthernet0/19
+!
+interface FastEthernet0/20
+!
+interface FastEthernet0/21
+!
+interface FastEthernet0/22
+!
+interface FastEthernet0/23
+!
+interface FastEthernet0/24
+!
+interface GigabitEthernet0/1
+ no switchport
+ ip address 192.168.20.1 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface GigabitEthernet0/2
+ no switchport
+ ip address 192.168.20.5 255.255.255.252
+ duplex auto
+ speed auto
+!
+interface Vlan1
+ no ip address
+ shutdown
+!
+interface Vlan10
+ mac-address 00d0.ffc0.c301
+ ip address 192.168.10.129 255.255.255.240
+!
+interface Vlan20
+ mac-address 00d0.ffc0.c302
+ ip address 192.168.10.65 255.255.255.224
+ ip access-group RESCUE-IN in
+!
+interface Vlan30
+ mac-address 00d0.ffc0.c303
+ ip address 192.168.10.97 255.255.255.224
+ ip access-group MON-IN in
+!
+interface Vlan40
+ mac-address 00d0.ffc0.c304
+ ip address 192.168.10.1 255.255.255.192
+ ip access-group GUEST-IN in
+!
+router ospf 1
+ router-id 5.5.5.5
+ log-adjacency-changes
+ passive-interface Vlan10
+ passive-interface Vlan20
+ passive-interface Vlan30
+ passive-interface Vlan40
+ network 192.168.10.0 0.0.0.255 area 0
+ network 192.168.20.0 0.0.0.3 area 0
+ network 192.168.20.4 0.0.0.3 area 0
+!
+ip classless
+!
+ip flow-export version 9
+!
+!
+ip access-list extended RESCUE-IN
+ permit icmp any 192.168.10.128 0.0.0.15 echo-reply
+ permit tcp any 192.168.10.128 0.0.0.15 established
+ deny ip any 192.168.10.128 0.0.0.15
+ permit ip any any
+ip access-list extended MON-IN
+ permit icmp any 192.168.10.128 0.0.0.15 echo-reply
+ permit tcp any 192.168.10.128 0.0.0.15 established
+ deny ip any 192.168.10.128 0.0.0.15
+ permit ip any any
+ip access-list extended GUEST-IN
+ permit udp any eq bootpc any eq bootps
+ deny ip any 192.168.10.64 0.0.0.31
+ deny ip any 192.168.10.96 0.0.0.31
+ deny ip any 192.168.10.128 0.0.0.15
+ permit ip any any
+!
+banner motd ^CAUTHORIZED ACCESS ONLY - K2 Base Camp Network^C
+!
+!
+!
+!
+!
+line con 0
+ logging synchronous
+!
+line aux 0
+!
+line vty 0 4
+ login local
+ transport input ssh
+!
+!
+!
+!
+end
