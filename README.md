@@ -1,4 +1,4 @@
-\# K2 Base Camp Smart Network
+# K2 Base Camp Smart Network
 
 
 
@@ -14,7 +14,7 @@ Group: Javeria Lodhi (09-131242-033) and Hadia (09-131242-025), BSE-5A
 
 
 
-\## Overview
+## Overview
 
 
 
@@ -22,7 +22,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 
 
-\## Features
+## Features
 
 
 
@@ -50,7 +50,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 
 
-\## Addressing
+## Addressing
 
 
 
@@ -70,7 +70,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 
 
-\## Structure
+## Structure
 
 
 
@@ -78,7 +78,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 |---|---|
 
-| K2\_BaseCamp\_Network.pkt | Cisco Packet Tracer topology |
+| K2_BaseCamp_Network.pkt | Cisco Packet Tracer topology |
 
 | configs/ | Running configuration of every device (9 files) |
 
@@ -90,7 +90,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 
 
-\## Screenshot index
+## Screenshot index
 
 
 
@@ -122,7 +122,7 @@ A segmented, secure and fault-tolerant network for a high-altitude expedition ba
 
 
 
-\## Work Division
+## Work Division
 
 
 
@@ -146,9 +146,9 @@ Together: report, presentation, final .pkt file, configuration files and viva pr
 
 
 
-\## How to open
+## How to open
 
 
 
-Open K2\_BaseCamp\_Network.pkt in Cisco Packet Tracer. Device configurations are also available as text in configs/.
+Open K2_BaseCamp_Network.pkt in Cisco Packet Tracer. Device configurations are also available as text in configs/.
 
